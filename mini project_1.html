@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors vs AI</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+}
+
+.container{
+    background:white;
+    width:90%;
+    max-width:600px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#333;
+    margin-bottom:20px;
+}
+
+.scoreboard{
+    display:flex;
+    justify-content:space-around;
+    margin-bottom:25px;
+}
+
+.score-box{
+    background:#f4f4f4;
+    padding:15px;
+    border-radius:15px;
+    width:120px;
+}
+
+.score-box h2{
+    color:#444;
+    margin-bottom:10px;
+}
+
+.score{
+    font-size:32px;
+    font-weight:bold;
+    color:#007bff;
+}
+
+.choices{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.choice{
+    font-size:40px;
+    border:none;
+    cursor:pointer;
+    padding:15px 20px;
+    border-radius:15px;
+    background:#f1f1f1;
+    transition:0.3s;
+}
+
+.choice:hover{
+    transform:scale(1.1);
+    background:#007bff;
+}
+
+.result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+    min-height:40px;
+}
+
+.moves{
+    margin-top:15px;
+    color:#555;
+    font-size:18px;
+}
+
+.reset-btn{
+    margin-top:25px;
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#ff4d4d;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.reset-btn:hover{
+    background:#e60000;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎮 Rock Paper Scissors vs AI 🤖</h1>
+
+    <div class="scoreboard">
+        <div class="score-box">
+            <h2>You</h2>
+            <div class="score" id="playerScore">0</div>
+        </div>
+
+        <div class="score-box">
+            <h2>AI</h2>
+            <div class="score" id="aiScore">0</div>
+        </div>
+
+        <div class="score-box">
+            <h2>Draw</h2>
+            <div class="score" id="drawScore">0</div>
+        </div>
+    </div>
+
+    <div class="choices">
+        <button class="choice" onclick="playGame('Rock')">✊</button>
+        <button class="choice" onclick="playGame('Paper')">✋</button>
+        <button class="choice" onclick="playGame('Scissors')">✌️</button>
+    </div>
+
+    <div class="moves" id="moves">
+        Choose your move!
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <button class="reset-btn" onclick="resetGame()">
+        Reset Scores
+    </button>
+</div>
+
+<script>
+let playerScore = 0;
+let aiScore = 0;
+let drawScore = 0;
+
+function playGame(playerChoice){
+
+    const choices = ["Rock","Paper","Scissors"];
+
+    const aiChoice =
+        choices[Math.floor(Math.random() * choices.length)];
+
+    let result = "";
+
+    if(playerChoice === aiChoice){
+        result = "🤝 It's a Draw!";
+        drawScore++;
+    }
+    else if(
+        (playerChoice === "Rock" && aiChoice === "Scissors") ||
+        (playerChoice === "Paper" && aiChoice === "Rock") ||
+        (playerChoice === "Scissors" && aiChoice === "Paper")
+    ){
+        result = "🎉 You Win!";
+        playerScore++;
+    }
+    else{
+        result = "😢 AI Wins!";
+        aiScore++;
+    }
+
+    document.getElementById("moves").innerHTML =
+        `You: <b>${playerChoice}</b> | AI: <b>${aiChoice}</b>`;
+
+    document.getElementById("result").textContent = result;
+
+    document.getElementById("playerScore").textContent = playerScore;
+    document.getElementById("aiScore").textContent = aiScore;
+    document.getElementById("drawScore").textContent = drawScore;
+}
+
+function resetGame(){
+    playerScore = 0;
+    aiScore = 0;
+    drawScore = 0;
+
+    document.getElementById("playerScore").textContent = 0;
+    document.getElementById("aiScore").textContent = 0;
+    document.getElementById("drawScore").textContent = 0;
+
+    document.getElementById("result").textContent = "";
+    document.getElementById("moves").textContent =
+        "Choose your move!";
+}
+</script>
+
+</body>
+</html>
